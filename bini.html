@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>💗 Proposal 💗</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: #ffc0cb;
+      font-family: "Comic Sans MS", cursive;
+    }
+
+    .card {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff0f5;
+      padding: 40px 50px 60px;
+      border-radius: 35px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(255,20,147,0.6);
+      z-index: 10;
+    }
+
+    h1 {
+      color: #ff1493;
+      font-size: 32px;
+    }
+
+    .btns {
+      position: relative;
+      height: 130px;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 14px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      background: #ff1493;
+      color: white;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      position: relative;
+      z-index: 5;
+    }
+
+    #noBtn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform 0.25s ease;
+    }
+
+    .tooltip {
+      position: fixed;
+      top: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: black;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      transition: opacity 0.3s ease;
+    }
+
+    .dare {
+      color: black;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 70px;
+      pointer-events: none;
+      animation: drift 10s linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0,0); opacity:1; }
+      to { transform: translate(var(--x), var(--y)); opacity:0; }
+    }
+
+    .overlay {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff0f5;
+      padding: 30px 50px;
+      border-radius: 30px;
+      box-shadow: 0 0 25px rgba(255,20,147,0.7);
+      z-index: 30;
+      text-align: center;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -55%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    .overlay h2 {
+      font-size: 42px;
+      color: #ff0066;
+      margin-bottom: 10px;
+      animation: bounce 0.9s ease;
+    }
+
+    @keyframes bounce {
+      0% { transform: scale(0.6); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .overlay p {
+      font-size: 16px;
+      color: black;
+      margin: 0;
+    }
+
+    .whiteHeart {
+      position: fixed;
+      font-size: 35px;
+      pointer-events: none;
+      animation: floatUp 8s linear forwards;
+      z-index: 25;
+    }
+
+    @keyframes floatUp {
+      from { transform: translate(0,0); opacity:1; }
+      to {
+        transform: translate(var(--x), var(--y)) scale(0.4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Binii, Shadi karo gi mujh se? 😘</h1>
+
+  <div class="btns">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div class="dare">
+    I dare you to choose NO, I bet you'll fail, heheheheh 🤭
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip">nice try girl 😜</div>
+
+<script>
+  /* BACKGROUND HEARTS */
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * innerWidth + "px";
+    h.style.top = Math.random() * innerHeight + "px";
+    h.style.setProperty("--x",(Math.random()-0.5)*1200+"px");
+    h.style.setProperty("--y",(Math.random()-0.5)*1200+"px");
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),10000);
+  }, 350);
+
+  const noBtn = document.getElementById("noBtn");
+  const tooltip = document.getElementById("tooltip");
+  let angle = 0;
+  const radius = 200;
+
+  function dodge() {
+    angle += Math.PI / 4;
+    noBtn.style.transform =
+      `translate(${Math.cos(angle)*radius}px, ${Math.sin(angle)*radius}px)`;
+
+    tooltip.style.opacity = 1;
+    clearTimeout(tooltip._timeout);
+    tooltip._timeout = setTimeout(() => {
+      tooltip.style.opacity = 0;
+    }, 500);
+  }
+
+  noBtn.addEventListener("mouseenter", dodge);
+  noBtn.addEventListener("touchstart", dodge);
+
+  const yesBtn = document.getElementById("yesBtn");
+  yesBtn.onclick = () => {
+    // Play romantic song dynamically
+    const song = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_8b889b4ff9.mp3?filename=romantic-love-song-11639.mp3");
+    song.loop = true;
+    song.volume = 0.5;
+    song.play().catch(() => {
+      console.log("User interaction required to play audio");
+    });
+
+    // Overlay
+    const o = document.createElement("div");
+    o.className = "overlay";
+    o.innerHTML = `
+      <h2>yeyyyy I LOVE YOU 💖💍</h2>
+      <p>you made the right choice !! 😌</p>
+    `;
+    document.body.appendChild(o);
+
+    // Floating white hearts
+    setInterval(() => {
+      const w = document.createElement("div");
+      w.className = "whiteHeart";
+      w.innerHTML = "🤍";
+      w.style.left = Math.random()*innerWidth+"px";
+      w.style.top = innerHeight + "px";
+      w.style.setProperty("--x",(Math.random()-0.5)*1000+"px");
+      w.style.setProperty("--y",-innerHeight-200+"px");
+      document.body.appendChild(w);
+      setTimeout(()=>w.remove(),8000);
+    }, 200);
+  };
+</script>
+
+</body>
+</html>
